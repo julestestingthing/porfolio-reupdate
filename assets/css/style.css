@@ -1,0 +1,183 @@
+:root {
+  --blue: #4fb3ff;
+  --ink: #0a0a0a;
+  --paper: #ffffff;
+  --muted: #555;
+  --mark: #f0717a;
+
+  --c-highlighted: #4fb3ff;
+  --c-commercial: #c8f04a;
+  --c-print: #6fd13a;
+  --c-personal: #f0717a;
+
+  --font: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --gutter: clamp(16px, 4vw, 56px);
+  --max: 1440px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { font-weight: 500; letter-spacing: -0.02em; line-height: 1.05; margin: 0; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);
+}
+.muted { color: var(--muted); }
+mark { background: var(--mark); color: inherit; padding: 0 .15em; }
+
+/* ---------- loader (page 1 of the deck) ---------- */
+.loader {
+  position: fixed; inset: 0; z-index: 100;
+  background: var(--blue);
+  display: grid; place-items: center;
+  cursor: pointer;
+  transition: opacity .8s ease, visibility .8s;
+}
+.loader img { width: 100%; height: 100%; object-fit: cover; }
+.loader__hint {
+  position: absolute; bottom: 24px; right: var(--gutter);
+  font-size: 14px; letter-spacing: .1em; color: var(--ink);
+  animation: blink 1.2s steps(2) infinite;
+}
+.loader.is-done { opacity: 0; visibility: hidden; }
+.no-loader .loader { display: none; }
+body.is-loading { overflow: hidden; }
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---------- nav ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px var(--gutter);
+  background: color-mix(in srgb, var(--paper) 85%, transparent);
+  backdrop-filter: blur(8px);
+}
+.nav__logo { font-weight: 600; text-decoration: none; }
+.nav nav { display: flex; gap: 20px; }
+.nav nav a { text-decoration: none; }
+.nav nav a:hover { text-decoration: underline; }
+
+/* ---------- about (page 2 of the deck) ---------- */
+.about {
+  background: var(--blue);
+  padding: clamp(40px, 6vw, 96px) var(--gutter);
+  display: grid; gap: clamp(32px, 4vw, 64px);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+.about__photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.about__body h2 { font-size: clamp(32px, 4.5vw, 64px); color: var(--paper); }
+.about__body .muted { color: var(--ink); margin: 8px 0 32px; }
+.star {
+  background: var(--paper);
+  padding: clamp(28px, 4vw, 56px);
+  clip-path: polygon(50% 0, 62% 14%, 88% 6%, 86% 32%, 100% 50%, 86% 68%, 88% 94%, 62% 86%, 50% 100%, 38% 86%, 12% 94%, 14% 68%, 0 50%, 14% 32%, 12% 6%, 38% 14%);
+  padding-inline: 18%;
+  padding-block: 14%;
+  font-size: clamp(14px, 1.15vw, 17px);
+}
+.about__cols {
+  grid-column: 1 / -1;
+  display: grid; gap: clamp(32px, 4vw, 64px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.about h3 {
+  font-size: clamp(26px, 3vw, 40px); text-transform: uppercase; color: var(--paper);
+  margin: 0 0 16px;
+}
+.about h3:not(:first-child) { margin-top: 40px; }
+.timeline { margin: 0; }
+.timeline dt {
+  font-weight: 600; display: flex; justify-content: space-between; gap: 12px;
+  margin-top: 18px;
+}
+.timeline dd { margin: 4px 0 0; }
+.tools { list-style: none; padding: 0; display: flex; gap: 10px; flex-wrap: wrap; }
+.tools li {
+  border: 2px solid var(--ink); border-radius: 8px; background: var(--paper);
+  padding: 6px 12px; font-weight: 600;
+}
+.btn {
+  display: inline-block; margin-top: 24px;
+  background: var(--ink); color: var(--paper);
+  padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 500;
+}
+.btn:hover { background: var(--paper); color: var(--ink); }
+
+/* ---------- work grid (page 3 of the deck) ---------- */
+.work { padding: clamp(56px, 7vw, 120px) var(--gutter); max-width: var(--max); margin: 0 auto; }
+.work__title { font-size: clamp(48px, 9vw, 140px); text-align: center; margin-bottom: 32px; }
+.filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 48px; }
+.filters button {
+  font: inherit; background: none; border: 1.5px solid var(--ink); border-radius: 999px;
+  padding: 6px 16px; cursor: pointer;
+}
+.filters button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+.grid {
+  display: grid; gap: clamp(24px, 3vw, 40px);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+}
+.card { text-decoration: none; display: block; }
+.card__img { overflow: hidden; background: #eee; aspect-ratio: 16 / 9; }
+.card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.card:hover .card__img img { transform: scale(1.04); }
+.card__meta {
+  display: flex; justify-content: space-between; gap: 12px;
+  font-size: 13px; margin-top: 12px;
+}
+.tag { background: var(--accent); padding: 1px 8px; }
+.card h3 { font-size: clamp(22px, 2vw, 28px); margin-top: 6px; }
+
+/* ---------- project page ---------- */
+.project__head {
+  padding: clamp(40px, 6vw, 96px) var(--gutter) clamp(32px, 4vw, 56px);
+  max-width: var(--max); margin: 0 auto;
+  display: grid; gap: 24px clamp(32px, 5vw, 80px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.project__meta { grid-column: 1 / -1; margin: 0; font-size: 14px; }
+.project__head h1 { font-size: clamp(40px, 6vw, 88px); }
+.project__intro p { margin: 0 0 1em; }
+.project__images { display: grid; gap: clamp(8px, 1vw, 16px); padding: 0 var(--gutter); max-width: var(--max); margin: 0 auto; }
+.project__images img { width: 100%; background: #f2f2f2; aspect-ratio: 16 / 9; }
+.project__next {
+  display: block; text-decoration: none;
+  margin: clamp(48px, 6vw, 96px) var(--gutter) 0;
+  padding: clamp(32px, 4vw, 56px) 0;
+  border-top: 1.5px solid var(--ink);
+  text-align: center;
+}
+.project__next span { display: block; font-size: 14px; }
+.project__next strong { font-size: clamp(36px, 6vw, 88px); font-weight: 500; letter-spacing: -0.02em; }
+.project__next:hover strong { background: var(--accent); }
+.project__missing { padding: 120px var(--gutter); text-align: center; }
+
+/* ---------- footer (page 45 of the deck) ---------- */
+.footer {
+  background: var(--blue);
+  padding: clamp(56px, 8vw, 140px) var(--gutter) 40px;
+}
+.footer__big {
+  font-size: clamp(48px, 10vw, 160px); line-height: .95; letter-spacing: -0.03em;
+  margin: 0 0 48px; font-weight: 500;
+}
+.footer__contact { display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 18px; }
+.footer--small { padding-top: 40px; margin-top: 64px; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 800px) {
+  .about, .about__cols, .project__head { grid-template-columns: minmax(0, 1fr); }
+  .star { padding-inline: 16%; padding-block: 18%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
