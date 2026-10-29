@@ -11,6 +11,7 @@ const slides = (from, to) =>
   Array.from({ length: to - from + 1 }, (_, i) =>
     `assets/img/slides/${String(from + i).padStart(2, "0")}.jpg`);
 
+// Home page folder cards go clockwise in this order; the last one sits at the top.
 const PROJECTS = [
   {
     slug: "idb",

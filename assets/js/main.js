@@ -1,79 +1,8 @@
 const $ = (sel) => document.querySelector(sel);
 
-function card(p) {
-  const cat = CATEGORIES[p.category];
-  return `
-    <a class="card" href="project.html?p=${p.slug}" style="--accent:${cat.color}" data-cat="${p.category}">
-      <div class="card__img"><img src="${p.cover}" alt="${p.title}" loading="lazy"></div>
-      <div class="card__meta">
-        <span class="tag">(${cat.label}</span>
-        <span>/${p.type}/ ${p.year}</span>
-      </div>
-      <h3>${p.short}</h3>
-    </a>`;
-}
-
-function renderGrid() {
-  const grid = $(".grid");
-  const filters = $(".filters");
-  if (!grid) return;
-
-  const cats = ["all", ...Object.keys(CATEGORIES)];
-  filters.innerHTML = cats
-    .map((c, i) => `<button role="tab" aria-selected="${i === 0}" data-cat="${c}">(${c})</button>`)
-    .join("");
-
-  const show = (cat) => {
-    const list = cat === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === cat);
-    grid.innerHTML = list.map(card).join("");
-    filters.querySelectorAll("button").forEach((b) =>
-      b.setAttribute("aria-selected", b.dataset.cat === cat));
-  };
-
-  filters.addEventListener("click", (e) => {
-    const b = e.target.closest("button");
-    if (b) show(b.dataset.cat);
-  });
-  show("all");
-}
-
-function renderProject() {
-  const root = $(".project");
-  if (!root) return;
-
-  const slug = new URLSearchParams(location.search).get("p");
-  const i = PROJECTS.findIndex((p) => p.slug === slug);
-  if (i === -1) {
-    root.innerHTML = `<p class="project__missing">Project not found. <a href="index.html#work">Back to all work</a></p>`;
-    return;
-  }
-
-  const p = PROJECTS[i];
-  const next = PROJECTS[(i + 1) % PROJECTS.length];
-  const cat = CATEGORIES[p.category];
-  document.title = `${p.title} — Jules`;
-  root.style.setProperty("--accent", cat.color);
-
-  root.innerHTML = `
-    <section class="project__head">
-      <p class="project__meta"><span class="tag">(${cat.label}</span> project/ &nbsp; /${p.type}/ ${p.year}</p>
-      <h1>${p.title}</h1>
-      <div class="project__intro">${p.intro.map((t) => `<p>${t}</p>`).join("")}</div>
-    </section>
-    <section class="project__images">
-      ${p.images.map((src, n) =>
-        `<img src="${src}" alt="${p.title} — image ${n + 1}" loading="${n < 2 ? "eager" : "lazy"}">`).join("")}
-    </section>
-    <a class="project__next" href="project.html?p=${next.slug}">
-      <span>next project →</span>
-      <strong>${next.short}</strong>
-    </a>`;
-}
-
-// Loading screen: shown once per visit, stays at least 1.8s, click to skip.
+// ---------- loading screen: once per visit, at least 1.8s, click to skip ----------
 function runLoader() {
   const loader = $(".loader");
-  if (!loader) return;
 
   let seen = false;
   try { seen = sessionStorage.getItem("loaderSeen") === "1"; } catch {}
@@ -94,6 +23,79 @@ function runLoader() {
     setTimeout(hide, Math.max(0, 1800 - (Date.now() - start))));
 }
 
+// ---------- home: folder cards placed around the circle ----------
+function renderCards() {
+  const nav = $(".toc__cards");
+  const n = PROJECTS.length;
+
+  nav.innerHTML = PROJECTS.map((p, i) => {
+    // clockwise, last project at the top (as on page 3); tilt each card a little like the deck
+    const angle = -90 + (360 / n) * (i + 1);
+    const tilt = ((i * 37) % 30) - 15;
+    return `
+      <a class="folder" href="#${p.slug}"
+         style="--a:${angle}deg; --tilt:${tilt}deg; --accent:${CATEGORIES[p.category].color}">
+        <span>${p.short}</span>
+      </a>`;
+  }).join("");
+}
+
+// ---------- slide-in panel ----------
+const panel = $(".panel");
+const panelBody = $(".panel__body");
+
+function projectHTML(p) {
+  const i = PROJECTS.indexOf(p);
+  const next = PROJECTS[(i + 1) % PROJECTS.length];
+  const cat = CATEGORIES[p.category];
+  return `
+    <article class="project" style="--accent:${cat.color}">
+      <header class="project__head">
+        <p class="project__meta"><span class="tag">(${cat.label}</span> project/ &nbsp; /${p.type}/ ${p.year}</p>
+        <h2>${p.title}</h2>
+        <div class="project__intro">${p.intro.map((t) => `<p>${t}</p>`).join("")}</div>
+      </header>
+      <div class="project__images">
+        ${p.images.map((src, n) =>
+          `<img src="${src}" alt="${p.title} — image ${n + 1}" loading="${n < 2 ? "eager" : "lazy"}">`).join("")}
+      </div>
+      <a class="project__next" href="#${next.slug}">
+        <span>next project →</span>
+        <strong>${next.short}</strong>
+      </a>
+    </article>`;
+}
+
+function route() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const project = PROJECTS.find((p) => p.slug === id);
+
+  if (id === "about") {
+    panelBody.replaceChildren($("#about-tpl").content.cloneNode(true));
+    document.title = "About — Jules";
+  } else if (project) {
+    panelBody.innerHTML = projectHTML(project);
+    document.title = `${project.title} — Jules`;
+  } else {
+    panel.classList.remove("is-open");
+    panel.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("panel-open");
+    document.title = "Jules — Graphic Design Portfolio";
+    return;
+  }
+
+  panel.scrollTop = 0;
+  panel.classList.add("is-open");
+  panel.setAttribute("aria-hidden", "false");
+  document.body.classList.add("panel-open");
+  panel.focus({ preventScroll: true });
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && panel.classList.contains("is-open")) location.hash = "";
+});
+
 runLoader();
-renderGrid();
-renderProject();
+renderCards();
+window.addEventListener("hashchange", route);
+route();

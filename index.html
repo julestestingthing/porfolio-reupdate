@@ -11,76 +11,78 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <header class="nav">
-    <a href="#top" class="nav__logo">(jules_)</a>
-    <nav>
-      <a href="#about">about</a>
-      <a href="#work">work</a>
-      <a href="#contact">contact</a>
-    </nav>
-  </header>
-
+  <!-- Page 1: loading screen -->
   <div class="loader" aria-hidden="true">
     <img src="assets/img/loader.jpg" alt="">
     <span class="loader__hint">loading…</span>
   </div>
 
-  <main id="top">
+  <!-- Page 3: home / table of content -->
+  <main class="home">
     <h1 class="visually-hidden">Jules — Graphic Design Portfolio</h1>
+    <a href="#about" class="about-btn"><span>about<br>jules</span></a>
 
-    <section id="about" class="about">
+    <div class="toc">
+      <div class="toc__circle">
+        <h2>table of<br>content</h2>
+      </div>
+      <nav class="toc__cards" aria-label="Projects"></nav>
+    </div>
+  </main>
+
+  <!-- Slide-in panel: about (page 2) or a project -->
+  <div class="panel" role="dialog" aria-modal="true" aria-hidden="true" tabindex="-1">
+    <a href="#" class="panel__close" aria-label="Back to table of content">← back</a>
+    <div class="panel__body"></div>
+  </div>
+
+  <template id="about-tpl">
+    <section class="about">
       <div class="about__photo">
         <img src="assets/img/portrait.jpg" alt="Portrait of Jules">
       </div>
       <div class="about__body">
         <h2>(Nguyễn Thị Khánh Dư)</h2>
-        <p class="muted">Digital pseudonym: Jules</p>
+        <p class="about__sub">Birthday: 26.04.2001<br>Digital pseudonym: Jules</p>
         <div class="star">
-          <p>Chào! I'm a multidisciplinary graphic designer in Ho Chi Minh City. I'm passionate about bringing <mark>ideas to life</mark> visually, and my work is all about designing with <mark>people in mind.</mark> This means I use my skills to blend what people need, what technology can do, and what makes a business successful.</p>
+          <p>Chào! I'm a multidisciplinary graphic designer in Ho Chi Minh City. I'm passionate about bringing <mark>ideas to life</mark> visually, and my work is all about designing with <mark>people in mind.</mark> This means I use my skills to blend what people need, what technology can do, and what makes a business successful. I've learned and experimented with many techniques, and that experience has really shaped my approach as a designer.</p>
           <p>My motto: Let's try not to be mediocre in our greatness.</p>
         </div>
       </div>
 
       <div class="about__cols">
         <div>
-          <h3>(Work experiences)</h3>
-          <dl class="timeline">
-            <dt>2024–2025 <span>Filament Agency</span></dt>
-            <dd>Brand Strategist / Graphic Designer — helping future-forward brands achieve predictable and scalable growth through simplified brand building and strong customer connections.</dd>
-            <dt>2022–2023 <span>Hshop</span></dt>
-            <dd>Graphic Designer, Campaign/Packaging — logo, handbook design and event visuals for one of Ho Chi Minh City's biggest hardware and robotics providers.</dd>
-            <dt>2021 <span>Đà Ngọt</span></dt>
-            <dd>Freelance Graphic Designer — packaging and applications for Ngô Dương Cake and Pastry in Đà Lạt.</dd>
-            <dt>— <span>Arduino Handbook</span></dt>
-            <dd>Book layout, cover and marketing visuals for one of the few books about Arduino in Vietnam.</dd>
-          </dl>
-        </div>
-        <div>
+          <h3>(Contact)</h3>
+          <p>
+            M: <a href="mailto:jules.kdpsace@gmail.com">jules.kdpsace@gmail.com</a><br>
+            N: <a href="tel:+84868705360">+84 868 705 360</a>
+          </p>
           <h3>(Education)</h3>
-          <p><strong>Van Lang University</strong>, 2019–2023<br>Bachelor of Industrial Art, Graphic Design — GPA 3.26</p>
+          <p><strong>Van Lang University</strong>, Sep 2019 – Aug 2023<br>Bachelor of Industrial Art, Graphic Design — GPA 3.26</p>
           <p>Graduation thesis: <strong>CĂN</strong> — a Drag Ballroom event campaign and branding</p>
           <h3>(Skills)</h3>
-          <p>Brand design, advertising &amp; marketing strategy, packaging, publication design, illustration, UI/UX.</p>
+          <p>Brand design, advertising &amp; marketing strategy, packaging design, publication design, illustration, UI/UX.</p>
           <ul class="tools"><li>Ps</li><li>Ai</li><li>Ae</li><li>Id</li><li>Figma</li></ul>
           <a class="btn" href="assets/cv-nguyen-thi-khanh-du.pdf" download>Download CV ↓</a>
         </div>
+        <div>
+          <h3>(Work experiences)</h3>
+          <dl class="timeline">
+            <dt>2024–2025 <span>Filament Agency</span></dt>
+            <dd><em>Brand Strategist</em> — as part of the team at Filament Agency, an international, multi-disciplinary creative agency, I contributed to helping future-forward brands achieve predictable and scalable growth through simplified brand building and strong customer connections.</dd>
+            <dt>2022–2023 <span>Hshop</span></dt>
+            <dd><em>Graphic Designer, Campaign/Packaging</em> — Hshop.vn is one of the biggest providers of hardware and robots in Ho Chi Minh City. In 2022 they announced new hardware aimed at educational organizations and local businesses, which I joined with design of the logo, handbook and event visuals.</dd>
+            <dt>2021 <span>Đà Ngọt</span></dt>
+            <dd><em>Freelance Graphic Designer</em> — Ngô Dương Cake and Pastry is a local store in “Old Market”, one of the most famous tourist areas in Đà Lạt. To attract more tourists to buy their cookies, I worked on packaging and applications design.</dd>
+            <dt>— <span>Arduino Handbook</span></dt>
+            <dd>One of the few books about Arduino in Vietnam, for which I did the book layout, cover and marketing visuals.</dd>
+          </dl>
+        </div>
       </div>
-    </section>
 
-    <section id="work" class="work">
-      <h2 class="work__title">table of content</h2>
-      <div class="filters" role="tablist"></div>
-      <div class="grid"></div>
+      <p class="thanks">THANK YOU<br>FOR YOUR<br>TIME!!!/!!!</p>
     </section>
-  </main>
-
-  <footer id="contact" class="footer">
-    <p class="footer__big">THANK YOU<br>FOR YOUR<br>TIME!!!/!!!</p>
-    <div class="footer__contact">
-      <a href="mailto:jules.kdpsace@gmail.com">jules.kdpsace@gmail.com</a>
-      <a href="tel:+84868705360">+84 868 705 360</a>
-    </div>
-  </footer>
+  </template>
 
   <script src="assets/js/projects.js"></script>
   <script src="assets/js/main.js"></script>
