@@ -32,7 +32,7 @@ const CONFIG = {
     // Full-scene layers exported at the exact reference positions (8001x4501, so 0,0 to 16001x9001 here).
     { id: "blob",   src: "assets/loading/layers/scene-blob.png",   x: 0, y: 0, w: 16001, h: 9001, depth: 0.3 },  // back: blurred colour blob
     { id: "blue",   src: "assets/loading/layers/scene-blue.png",   x: 0, y: 0, w: 16001, h: 9001, depth: 1.0 },  // blue field with blob opening and white star
-    { id: "rao",    src: "assets/loading/layers/rao.png",          x: -4987, y: -7090, w: 25973, h: 23181, depth: 1.0 }, // fence net, overscan (PLACED BY EYE)
+    { id: "rao",    src: "assets/loading/layers/rao.png",          x: -3595, y: -5849, w: 23190, h: 20697, depth: 1.0 }, // fence net (PLACED BY EYE)
     { id: "bigc",   src: "assets/loading/layers/scene-bigc.png",   x: 0, y: 0, w: 16001, h: 9001, depth: 0.6 },  // outer dotted circle
     { id: "smallc", src: "assets/loading/layers/scene-smallc.png", x: 0, y: 0, w: 16001, h: 9001, depth: 0.6 },  // inner dotted circle
     { id: "typo",   src: "assets/loading/layers/scene-text.png",   x: 0, y: 0, w: 16001, h: 9001, depth: 1.0 },  // name frame text

@@ -31,16 +31,15 @@ body.is-locked { overflow: hidden; }
   transition: transform var(--leave-ms) var(--ease-slide), opacity var(--leave-ms) ease;
 }
 
-/* The artboard (16001:9001) fits the viewport, so every asset-matched element stays in its reference position.
-   Net (rao) and blue field (asset5) run past the artboard edges, which fills the margins on other screen shapes. */
+/* The artboard (16001:9001) spans the full screen width, so the edges meet the screen edges. Layers are clipped to it. */
 .stage {
   position: absolute;
   left: 50%;
   top: 50%;
   translate: -50% -50%;   /* separate from transform, so the zoom scale still applies */
-  width: min(100vw, calc(100vh * 16001 / 9001));
+  width: 100vw;                /* graphic fits the full screen width; height follows the 16001:9001 ratio */
   aspect-ratio: 16001 / 9001;
-  overflow: visible;
+  overflow: hidden;
   opacity: 0;
   transform-origin: 50% 50%;
   will-change: transform;
