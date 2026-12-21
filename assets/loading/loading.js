@@ -29,9 +29,9 @@ const CONFIG = {
 
   // Layers, back to front. depth: 0.3 back, 0.6 middle, 1.0 front.
   layers: [
-    { id: "asset3", src: "assets/loading/layers/asset3.png", x: -1420,  y: -1260, w: 18556, h: 11894, rot: -7.4, depth: 0.3 }, // background photo (tilted)
+    { id: "asset3", src: "assets/loading/layers/asset3.png", x: -1420,  y: -1260, w: 18556, h: 11894, rot: -7.4, depth: 0.3, clip: true }, // background photo (tilted)
     { id: "asset5", src: "assets/loading/layers/asset5.png", x: -2970,  y: -3640, w: 20925, h: 20921, depth: 1.0 },             // blue field with the blob cut out and starburst
-    { id: "rao",    src: "assets/loading/layers/rao.png",    x: -3595,  y: -5849, w: 23190, h: 20697, depth: 1.0 },             // net  (PLACED BY EYE, see note in summary)
+    { id: "rao",    src: "assets/loading/layers/rao.png",    x: -4987,  y: -7090, w: 25973, h: 23181, depth: 1.0 },             // net, 12% overscan about the centre so no edge shows (PLACED BY EYE)
     { id: "bigc",   src: "assets/loading/layers/bigc.png",   x: -315,   y: 3895,  w: 5040,  h: 5040,  depth: 0.6 },             // big dotted ring (outer circle)
     { id: "smallc", src: "assets/loading/layers/smallc.png", x: 40,     y: 4250,  w: 4330,  h: 4330,  depth: 0.6 },             // small dotted ring (inner circle, inside BIG C)
     { id: "typo",   src: "assets/loading/layers/typo.png",   x: 3705,   y: 2927,  w: 8475,  h: 4992,  depth: 1.0 },             // text block
@@ -59,7 +59,14 @@ const items = CONFIG.layers.map((L) => {
   img.style.top = pct(L.y, CONFIG.ref.h);
   img.style.width = pct(L.w, CONFIG.ref.w);
   img.style.height = pct(L.h, CONFIG.ref.h);
-  stage.appendChild(img);
+  if (L.clip) {
+    const clip = document.createElement("div");
+    clip.className = "clip";
+    clip.appendChild(img);
+    stage.appendChild(clip);
+  } else {
+    stage.appendChild(img);
+  }
   return { el: img, depth: L.depth, rot: L.rot || 0 };
 });
 
