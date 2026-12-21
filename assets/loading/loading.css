@@ -31,13 +31,13 @@ body.is-locked { overflow: hidden; }
   transition: transform var(--leave-ms) var(--ease-slide), opacity var(--leave-ms) ease;
 }
 
-/* The artboard (16001:9001) spans the full screen width, so the edges meet the screen edges. Layers are clipped to it. */
+/* The artboard (16001:9001) covers the whole screen, so it fills width and height. Layers are clipped to it. */
 .stage {
   position: absolute;
   left: 50%;
   top: 50%;
   translate: -50% -50%;   /* separate from transform, so the zoom scale still applies */
-  width: 100vw;                /* graphic fits the full screen width; height follows the 16001:9001 ratio */
+  width: max(100vw, calc(100vh * 16001 / 9001));   /* covers the screen: fills width and height, cropping the overflow */
   aspect-ratio: 16001 / 9001;
   overflow: hidden;
   opacity: 0;
