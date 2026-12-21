@@ -29,12 +29,13 @@ const CONFIG = {
 
   // Layers, back to front. depth: 0.3 back, 0.6 middle, 1.0 front.
   layers: [
-    { id: "asset3", src: "assets/loading/layers/asset3.png", x: -1420,  y: -1260, w: 18556, h: 11894, rot: -7.4, depth: 0.3, clip: true }, // background photo (tilted)
-    { id: "asset5", src: "assets/loading/layers/asset5.png", x: -2970,  y: -3640, w: 20925, h: 20921, depth: 1.0 },             // blue field with the blob cut out and starburst
-    { id: "rao",    src: "assets/loading/layers/rao.png",    x: -4987,  y: -7090, w: 25973, h: 23181, depth: 1.0 },             // net, 12% overscan about the centre so no edge shows (PLACED BY EYE)
-    { id: "bigc",   src: "assets/loading/layers/bigc.png",   x: -315,   y: 3895,  w: 5040,  h: 5040,  depth: 0.6 },             // big dotted ring (outer circle)
-    { id: "smallc", src: "assets/loading/layers/smallc.png", x: 40,     y: 4250,  w: 4330,  h: 4330,  depth: 0.6 },             // small dotted ring (inner circle, inside BIG C)
-    { id: "typo",   src: "assets/loading/layers/typo.png",   x: 3705,   y: 2927,  w: 8475,  h: 4992,  depth: 1.0 },             // text block
+    // Full-scene layers exported at the exact reference positions (8001x4501, so 0,0 to 16001x9001 here).
+    { id: "blob",   src: "assets/loading/layers/scene-blob.png",   x: 0, y: 0, w: 16001, h: 9001, depth: 0.3 },  // back: blurred colour blob
+    { id: "blue",   src: "assets/loading/layers/scene-blue.png",   x: 0, y: 0, w: 16001, h: 9001, depth: 1.0 },  // blue field with blob opening and white star
+    { id: "rao",    src: "assets/loading/layers/rao.png",          x: -4987, y: -7090, w: 25973, h: 23181, depth: 1.0 }, // fence net, overscan (PLACED BY EYE)
+    { id: "bigc",   src: "assets/loading/layers/scene-bigc.png",   x: 0, y: 0, w: 16001, h: 9001, depth: 0.6 },  // outer dotted circle
+    { id: "smallc", src: "assets/loading/layers/scene-smallc.png", x: 0, y: 0, w: 16001, h: 9001, depth: 0.6 },  // inner dotted circle
+    { id: "typo",   src: "assets/loading/layers/scene-text.png",   x: 0, y: 0, w: 16001, h: 9001, depth: 1.0 },  // name frame text
   ],
 };
 
