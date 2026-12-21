@@ -11,22 +11,17 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <!-- Page 1: loading screen -->
-  <div class="loader" aria-hidden="true">
-    <img src="assets/img/loader.jpg" alt="">
-    <span class="loader__hint">loading…</span>
-  </div>
-
-  <!-- Page 3: home / table of content -->
-  <main class="home">
+  <!-- Slide 1 (intro) → click → slide 3 (home), both exactly as in the PDF -->
+  <main class="intro">
     <h1 class="visually-hidden">Jules — Graphic Design Portfolio</h1>
-    <a href="#about" class="about-btn"><span>about<br>jules</span></a>
-
-    <div class="toc">
-      <div class="toc__circle">
-        <h2>table of<br>content</h2>
+    <div class="intro__frame">
+      <button class="slide slide--1" type="button" aria-label="Enter portfolio">
+        <img src="assets/img/intro-01.jpg" alt="Graphic design portfolio — Nguyễn Thị Khánh Dư">
+        <span class="intro__click">(click it)</span>
+      </button>
+      <div class="slide slide--3">
+        <img src="assets/img/intro-03.jpg" alt="Table of content">
       </div>
-      <nav class="toc__cards" aria-label="Projects"></nav>
     </div>
   </main>
 

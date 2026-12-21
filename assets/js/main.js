@@ -1,43 +1,12 @@
 const $ = (sel) => document.querySelector(sel);
 
-// ---------- loading screen: once per visit, at least 1.8s, click to skip ----------
-function runLoader() {
-  const loader = $(".loader");
-
-  let seen = false;
-  try { seen = sessionStorage.getItem("loaderSeen") === "1"; } catch {}
-  if (seen) {
-    document.body.classList.add("no-loader");
-    return;
-  }
-
-  document.body.classList.add("is-loading");
-  const start = Date.now();
-  const hide = () => {
-    loader.classList.add("is-done");
-    document.body.classList.remove("is-loading");
-    try { sessionStorage.setItem("loaderSeen", "1"); } catch {}
-  };
-  loader.addEventListener("click", hide);
-  window.addEventListener("load", () =>
-    setTimeout(hide, Math.max(0, 1800 - (Date.now() - start))));
-}
-
-// ---------- home: folder cards placed around the circle ----------
-function renderCards() {
-  const nav = $(".toc__cards");
-  const n = PROJECTS.length;
-
-  nav.innerHTML = PROJECTS.map((p, i) => {
-    // clockwise, last project at the top (as on page 3); tilt each card a little like the deck
-    const angle = -90 + (360 / n) * (i + 1);
-    const tilt = ((i * 37) % 30) - 15;
-    return `
-      <a class="folder" href="#${p.slug}"
-         style="--a:${angle}deg; --tilt:${tilt}deg; --accent:${CATEGORIES[p.category].color}">
-        <span>${p.short}</span>
-      </a>`;
-  }).join("");
+// ---------- intro: click slide 1 and slide 3 pulls in ----------
+function runIntro() {
+  const intro = $(".intro");
+  const enter = () => intro.classList.add("is-entered");
+  $(".slide--1").addEventListener("click", enter, { once: true });
+  // arriving on a direct link (e.g. #about) skips the intro
+  if (location.hash.length > 1) intro.classList.add("is-entered", "no-anim");
 }
 
 // ---------- slide-in panel ----------
@@ -95,7 +64,6 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && panel.classList.contains("is-open")) location.hash = "";
 });
 
-runLoader();
-renderCards();
+runIntro();
 window.addEventListener("hashchange", route);
 route();
