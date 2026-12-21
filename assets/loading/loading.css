@@ -3,6 +3,7 @@
 :root {
   --ease-slide: cubic-bezier(0.76, 0, 0.24, 1);
   --leave-ms: 1050ms;
+  --fade-ms: 700ms;
   --bg: #4fb4ff;
   --ink: #111;
 }
@@ -28,7 +29,7 @@ body.is-locked { overflow: hidden; }
   background: var(--bg);
   overflow: hidden;
   z-index: 2;
-  transition: transform var(--leave-ms) var(--ease-slide), opacity var(--leave-ms) ease;
+  transition: opacity var(--fade-ms) ease;
 }
 
 /* The artboard (16001:9001) covers the whole screen, so it fills width and height. Layers are clipped to it. */
@@ -69,9 +70,9 @@ body.is-locked { overflow: hidden; }
   will-change: transform;
 }
 
-/* Leaving: whole scene slides up and off the screen. */
-.scene.is-leaving {
-  transform: translateY(-100%);
+/* Click: the scene fades out, then the next page slides up. */
+.scene.is-fading {
+  opacity: 0;
 }
 
 /* ---------- phase 2: table of contents ---------- */
@@ -99,7 +100,7 @@ body.is-locked { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   .scene { transition: opacity 600ms ease; }
-  .scene.is-leaving { transform: none; opacity: 0; }
+  .scene.is-fading { opacity: 0; }
   .toc { transition: opacity 600ms ease; transform: none; opacity: 0; }
   .toc.is-entering { opacity: 1; }
 }

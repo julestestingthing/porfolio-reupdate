@@ -24,7 +24,8 @@ const CONFIG = {
   },
 
   // Transition to the table of contents.
-  leaveMs: 1050,
+  fadeMs: 700,        // click: the scene fades out first
+  leaveMs: 1050,      // then the next page slides up over this time
   swipeMinPx: 30,
 
   // Layers, back to front. depth: 0.3 back, 0.6 middle, 1.0 front.
@@ -129,9 +130,9 @@ function go() {
   leaving = true;
   cancelAnimationFrame(raf);
   document.body.classList.add("is-locked");
-  loading.classList.add("is-leaving");
-  toc.classList.add("is-entering");
-  setTimeout(finish, CONFIG.leaveMs + 60);
+  loading.classList.add("is-fading");
+  setTimeout(() => toc.classList.add("is-entering"), CONFIG.fadeMs);
+  setTimeout(finish, CONFIG.fadeMs + CONFIG.leaveMs + 60);
 }
 
 function finish() {
