@@ -38,7 +38,8 @@ body.is-locked { overflow: hidden; }
   left: 50%;
   top: 50%;
   translate: -50% -50%;   /* separate from transform, so the zoom scale still applies */
-  width: max(100vw, calc(100vh * 16001 / 9001));   /* covers the screen: fills width and height, cropping the overflow */
+  /* covers the screen, then 5% larger so the parallax movement never shows an edge */
+  width: calc(max(100vw, calc(100vh * 16001 / 9001)) * 1.05);
   aspect-ratio: 16001 / 9001;
   overflow: hidden;
   opacity: 0;
