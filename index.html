@@ -1,85 +1,26 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jules — Graphic Design Portfolio</title>
-  <meta name="description" content="Portfolio of Nguyễn Thị Khánh Dư (Jules), a multidisciplinary graphic designer in Ho Chi Minh City.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <title>Graphic Design Portfolio — Nguyễn Thị Khánh Dư</title>
+  <link rel="stylesheet" href="assets/loading/loading.css">
 </head>
 <body>
-  <!-- Slide 1 (intro) → click → slide 3 (home), both exactly as in the PDF -->
-  <main class="intro">
-    <h1 class="visually-hidden">Jules — Graphic Design Portfolio</h1>
-    <div class="intro__frame">
-      <button class="slide slide--1" type="button" aria-label="Enter portfolio">
-        <img src="assets/img/intro-01.jpg" alt="Graphic design portfolio — Nguyễn Thị Khánh Dư">
-        <span class="intro__click">(click it)</span>
-      </button>
-      <div class="slide slide--3">
-        <img src="assets/img/intro-03.jpg" alt="Table of content">
-      </div>
-    </div>
+
+  <!-- Phase 1: loading scene. Each asset is its own layer; positions and depth live in loading.js (CONFIG). -->
+  <main class="scene" id="loading" aria-label="Introduction">
+    <div class="stage" id="stage"></div>
   </main>
 
-  <!-- Slide-in panel: about (page 2) or a project -->
-  <div class="panel" role="dialog" aria-modal="true" aria-hidden="true" tabindex="-1">
-    <a href="#" class="panel__close" aria-label="Back to table of content">← back</a>
-    <div class="panel__body"></div>
-  </div>
+  <!-- Phase 2: table of contents. Placeholder until the real page is built. -->
+  <section class="toc" id="toc" aria-label="Table of contents">
+    <div class="toc__inner">
+      <h2 class="toc__title">Table of contents</h2>
+      <p class="toc__placeholder">Placeholder: the table of contents goes here.</p>
+    </div>
+  </section>
 
-  <template id="about-tpl">
-    <section class="about">
-      <div class="about__photo">
-        <img src="assets/img/portrait.jpg" alt="Portrait of Jules">
-      </div>
-      <div class="about__body">
-        <h2>(Nguyễn Thị Khánh Dư)</h2>
-        <p class="about__sub">Birthday: 26.04.2001<br>Digital pseudonym: Jules</p>
-        <div class="star">
-          <p>Chào! I'm a multidisciplinary graphic designer in Ho Chi Minh City. I'm passionate about bringing <mark>ideas to life</mark> visually, and my work is all about designing with <mark>people in mind.</mark> This means I use my skills to blend what people need, what technology can do, and what makes a business successful. I've learned and experimented with many techniques, and that experience has really shaped my approach as a designer.</p>
-          <p>My motto: Let's try not to be mediocre in our greatness.</p>
-        </div>
-      </div>
-
-      <div class="about__cols">
-        <div>
-          <h3>(Contact)</h3>
-          <p>
-            M: <a href="mailto:jules.kdpsace@gmail.com">jules.kdpsace@gmail.com</a><br>
-            N: <a href="tel:+84868705360">+84 868 705 360</a>
-          </p>
-          <h3>(Education)</h3>
-          <p><strong>Van Lang University</strong>, Sep 2019 – Aug 2023<br>Bachelor of Industrial Art, Graphic Design — GPA 3.26</p>
-          <p>Graduation thesis: <strong>CĂN</strong> — a Drag Ballroom event campaign and branding</p>
-          <h3>(Skills)</h3>
-          <p>Brand design, advertising &amp; marketing strategy, packaging design, publication design, illustration, UI/UX.</p>
-          <ul class="tools"><li>Ps</li><li>Ai</li><li>Ae</li><li>Id</li><li>Figma</li></ul>
-          <a class="btn" href="assets/cv-nguyen-thi-khanh-du.pdf" download>Download CV ↓</a>
-        </div>
-        <div>
-          <h3>(Work experiences)</h3>
-          <dl class="timeline">
-            <dt>2024–2025 <span>Filament Agency</span></dt>
-            <dd><em>Brand Strategist</em> — as part of the team at Filament Agency, an international, multi-disciplinary creative agency, I contributed to helping future-forward brands achieve predictable and scalable growth through simplified brand building and strong customer connections.</dd>
-            <dt>2022–2023 <span>Hshop</span></dt>
-            <dd><em>Graphic Designer, Campaign/Packaging</em> — Hshop.vn is one of the biggest providers of hardware and robots in Ho Chi Minh City. In 2022 they announced new hardware aimed at educational organizations and local businesses, which I joined with design of the logo, handbook and event visuals.</dd>
-            <dt>2021 <span>Đà Ngọt</span></dt>
-            <dd><em>Freelance Graphic Designer</em> — Ngô Dương Cake and Pastry is a local store in “Old Market”, one of the most famous tourist areas in Đà Lạt. To attract more tourists to buy their cookies, I worked on packaging and applications design.</dd>
-            <dt>— <span>Arduino Handbook</span></dt>
-            <dd>One of the few books about Arduino in Vietnam, for which I did the book layout, cover and marketing visuals.</dd>
-          </dl>
-        </div>
-      </div>
-
-      <p class="thanks">THANK YOU<br>FOR YOUR<br>TIME!!!/!!!</p>
-    </section>
-  </template>
-
-  <script src="assets/js/projects.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/loading/loading.js"></script>
 </body>
 </html>
