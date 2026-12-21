@@ -1,0 +1,94 @@
+/* Loading / intro scene. Every number that tunes motion lives in loading.js (CONFIG). */
+
+:root {
+  --ease-slide: cubic-bezier(0.76, 0, 0.24, 1);
+  --leave-ms: 1050ms;
+  --bg: #4fb4ff;
+  --ink: #111;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+body.is-locked { overflow: hidden; }
+
+/* ---------- phase 1: scene ---------- */
+
+.scene {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  overflow: hidden;
+  z-index: 2;
+  transition: transform var(--leave-ms) var(--ease-slide), opacity var(--leave-ms) ease;
+}
+
+/* The whole composition is one 16001:9001 box, scaled to fit the viewport. */
+.stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 16001 / 9001));
+  aspect-ratio: 16001 / 9001;
+  overflow: hidden;
+  opacity: 0;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.stage.is-ready {
+  opacity: 1;
+  transition: opacity 900ms ease;
+}
+
+/* Each layer is absolutely placed. left/top/width/height are set from CONFIG in JS as % of the stage. */
+.layer {
+  position: absolute;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  will-change: transform;
+}
+
+/* Leaving: whole scene slides up and off the screen. */
+.scene.is-leaving {
+  transform: translateY(-100%);
+}
+
+/* ---------- phase 2: table of contents ---------- */
+
+.toc {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: #fff;
+  color: var(--ink);
+  transform: translateY(100%);
+  transition: transform var(--leave-ms) var(--ease-slide);
+  display: grid;
+  place-items: center;
+  overflow: auto;
+}
+
+.toc.is-entering { transform: translateY(0); }
+
+.toc__inner { text-align: center; padding: 6vh 6vw; }
+.toc__title { margin: 0 0 1em; font: 500 clamp(28px, 4vw, 56px) / 1.1 "Helvetica Neue", Arial, sans-serif; }
+.toc__placeholder { margin: 0; opacity: 0.6; }
+
+/* ---------- reduced motion: no zoom, no parallax, a plain fade instead of a slide ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .scene { transition: opacity 600ms ease; }
+  .scene.is-leaving { transform: none; opacity: 0; }
+  .toc { transition: opacity 600ms ease; transform: none; opacity: 0; }
+  .toc.is-entering { opacity: 1; }
+}
