@@ -13,7 +13,8 @@ const CONFIG = {
   ref: { w: 16001, h: 9001 },
 
   // Idle zoom: scene scales from `from` to `to` over `duration` seconds, ease-out.
-  zoom: { from: 1.0, to: 1.07, duration: 26 },
+  // Paused: from and to are both 1.0, so the scene stays at the reference scale. Set to: 1.07 to turn it back on.
+  zoom: { from: 1.0, to: 1.0, duration: 26 },
 
   // Mouse parallax.
   parallax: {
