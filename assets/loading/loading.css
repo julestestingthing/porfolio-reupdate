@@ -82,7 +82,7 @@ body.is-locked { overflow: hidden; }
   position: fixed;
   inset: 0;
   z-index: 1;
-  background: #fff;
+  background: var(--bg);
   color: var(--ink);
   transform: translateY(100%);
   transition: transform var(--leave-ms) var(--ease-slide);
